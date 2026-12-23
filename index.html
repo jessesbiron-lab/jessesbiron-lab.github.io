@@ -182,6 +182,50 @@
         color: var(--ink-soft);
       }
 
+      /* ---------- Quote ---------- */
+      .quote-section { padding: 72px 0 16px; }
+      .quote-float {
+        max-width: 46rem;
+        margin: 0 auto;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 1.1s ease, transform 1.1s ease;
+      }
+      .quote-float.in-view {
+        opacity: 1;
+        transform: translateY(0);
+        animation: quote-drift 7s ease-in-out 1.2s infinite alternate;
+      }
+      @keyframes quote-drift {
+        from { transform: translateY(0); }
+        to { transform: translateY(-7px); }
+      }
+      .quote-mark {
+        display: block;
+        font-family: var(--serif);
+        font-size: 3.4rem;
+        line-height: 0.6;
+        color: var(--accent);
+        margin-bottom: 18px;
+      }
+      blockquote.quote-text {
+        margin: 0;
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 400;
+        font-size: clamp(1.35rem, 3.4vw, 1.85rem);
+        line-height: 1.45;
+      }
+      .quote-attrib {
+        margin: 22px 0 0;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        letter-spacing: 0.01em;
+      }
+      .quote-attrib .work { font-family: var(--serif); font-style: italic; font-weight: 400; }
+
       /* ---------- Links ---------- */
       .link-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
       @media (max-width: 640px) { .link-cards { grid-template-columns: 1fr; } }
@@ -318,6 +362,8 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .btn, a.link-card { transition: none; }
+        .quote-float { opacity: 1; transform: none; transition: none; }
+        .quote-float.in-view { animation: none; }
       }
     </style>
   </head>
@@ -329,6 +375,7 @@
         <p class="lede">Photographs from the road and from home — ancient Greece, the Space Coast, and one very photogenic cat.</p>
         <p class="where">West Melbourne, Florida · AV production &amp; operations</p>
         <div class="hero-actions">
+          <a class="btn btn-solid" href="ai-help.html">AI Help With Jesse</a>
           <a class="btn btn-solid" href="https://www.ebay.com/usr/jessbiro_0" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 12 3l8.5 5.5V20a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 20Z"/><path d="M3.5 8.5H20.5"/><path d="M9.5 21.5v-6h5v6"/></svg>
             Shop my eBay store
@@ -337,6 +384,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
             @mrbiron on Instagram
           </a>
+          <a class="btn btn-ghost" href="about.html">About</a>
         </div>
         <p class="hero-caption">Above: the Parthenon, Acropolis of Athens — October 2024.</p>
       </div>
@@ -349,6 +397,14 @@
           <p>Ten favorites, all shot by me. Half are from an October 2024 trip through Greece; the rest are closer to home. Tap any photo to see it full-screen.</p>
         </div>
         <div class="gallery" id="gallery"></div>
+      </section>
+
+      <section class="quote-section" aria-label="A quote on listening">
+        <div class="quote-float" id="quoteFloat">
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote class="quote-text">Listening is a form of spiritual hospitality by which you invite strangers to become friends, to get to know their inner selves more fully, and even to dare to be silent with you.</blockquote>
+          <p class="quote-attrib">&mdash; Henri Nouwen, <span class="work">Bread for the Journey</span></p>
+        </div>
       </section>
 
       <section aria-labelledby="links-heading">
@@ -386,7 +442,7 @@
     <footer>
       <div class="wrap">
         <span>© 2026 Jesse Biron · West Melbourne, Florida</span>
-        <span><a href="https://www.ebay.com/usr/jessbiro_0" target="_blank" rel="noopener">eBay</a> · <a href="https://instagram.com/mrbiron" target="_blank" rel="noopener">Instagram</a></span>
+        <span><a href="https://www.ebay.com/usr/jessbiro_0" target="_blank" rel="noopener">eBay</a> · <a href="https://instagram.com/mrbiron" target="_blank" rel="noopener">Instagram</a> · <a href="about.html">About</a></span>
       </div>
     </footer>
 
@@ -484,6 +540,21 @@
         else if (e.key === "ArrowLeft") step(-1);
         else if (e.key === "ArrowRight") step(1);
       });
+      var quoteFloat = document.getElementById("quoteFloat");
+      if ("IntersectionObserver" in window) {
+        var quoteObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              quoteFloat.classList.add("in-view");
+              quoteObserver.disconnect();
+            }
+          });
+        }, { threshold: 0.35 });
+        quoteObserver.observe(quoteFloat);
+      } else {
+        quoteFloat.classList.add("in-view");
+      }
+
       var touchX = null;
       lightbox.addEventListener("touchstart", function (e) {
         touchX = e.changedTouches[0].clientX;
