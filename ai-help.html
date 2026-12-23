@@ -51,13 +51,13 @@
       background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
-      font-size: 18px;
+      font-size: 1.125rem;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-left: clamp(24px, 6vw, 40px); padding-right: clamp(24px, 6vw, 40px); }
 
     .topbar {
       border-bottom: 1px solid var(--line);
@@ -123,13 +123,19 @@
     }
     .home-link:hover { text-decoration: underline; }
 
+    .text-tools { border-bottom: 1px solid var(--line); background: var(--bg-raise); }
+    .text-tools .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 12px; padding-bottom: 12px; }
+    .text-tools strong { margin-right: 2px; }
+    .text-size-btn { min-width: 52px; min-height: 48px; padding: 8px 14px; border: 2px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+    .text-size-btn[aria-pressed="true"] { border-color: var(--green); background: var(--sage); color: var(--ink); }
+
     .hero {
       background:
         linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 55%, transparent), transparent) top / 100% 2px no-repeat,
         linear-gradient(180deg, var(--cream), var(--bg));
       border-bottom: 1px solid var(--line);
     }
-    .hero-inner { padding: 64px 0 58px; }
+    .hero-inner { padding-top: 64px; padding-bottom: 58px; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -362,14 +368,18 @@
       .safety { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      body { font-size: 17px; }
+      body { font-size: 1.0625rem; }
       .topbar .wrap { align-items: flex-start; }
       .badge { width: 54px; height: 54px; }
       .brand-tag { display: none; }
-      .hero-inner { padding: 46px 0 44px; }
+      .hero-inner { padding-top: 46px; padding-bottom: 44px; }
       .grid, .grid.two, .steps { grid-template-columns: 1fr; }
       .card, .safety, .cta { padding: 24px; }
       .btn { width: 100%; }
+      .eyebrow { display: flex; max-width: 100%; line-height: 1.5; }
+      .eyebrow::before, .eyebrow::after { flex: none; width: 22px; }
+      .text-tools .wrap { gap: 8px; }
+      .text-tools strong { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -399,6 +409,16 @@
       <a class="home-link" href="index.html">jessebiron.com</a>
     </div>
   </header>
+
+  <div class="text-tools" aria-label="Text size controls">
+    <div class="wrap">
+      <strong>Text size:</strong>
+      <button class="text-size-btn" type="button" data-text-size="100" aria-pressed="true">A</button>
+      <button class="text-size-btn" type="button" data-text-size="115" aria-pressed="false">A+</button>
+      <button class="text-size-btn" type="button" data-text-size="130" aria-pressed="false">A++</button>
+      <button class="text-size-btn" type="button" data-text-size="145" aria-pressed="false">A+++</button>
+    </div>
+  </div>
 
   <main>
     <div class="hero">
@@ -585,5 +605,23 @@
       <span>West Melbourne &amp; Brevard County, FL<br><a href="index.html">Back to jessebiron.com</a></span>
     </div>
   </footer>
+  <script>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-text-size]'));
+      var saved = null;
+      try { saved = localStorage.getItem('ai-help-text-size'); } catch (e) {}
+      function setSize(size) {
+        document.documentElement.style.fontSize = size + '%';
+        buttons.forEach(function (button) {
+          button.setAttribute('aria-pressed', button.getAttribute('data-text-size') === String(size) ? 'true' : 'false');
+        });
+        try { localStorage.setItem('ai-help-text-size', String(size)); } catch (e) {}
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () { setSize(button.getAttribute('data-text-size')); });
+      });
+      if (['100', '115', '130', '145'].indexOf(saved) !== -1) setSize(saved);
+    })();
+  </script>
 </body>
 </html>
