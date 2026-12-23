@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="AI Help With Jesse: friendly, plain-English, step-by-step AI and technology help for everyday life in West Melbourne and Brevard County, Florida, or online. No tech experience needed.">
+  <title>AI Help With Jesse | Friendly AI Help for Everyday Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f1;
+      --bg-raise: #ffffff;
+      --ink: #211d17;
+      --ink-soft: #5c554a;
+      --line: #e3dccf;
+      --accent: #c85a17;
+      --accent-ink: #a84a10;
+      --navy: #17456f;
+      --green: #2f6b4f;
+      --gold: #c08a2d;
+      --cream: #fbf6ea;
+      --sage: #dfe8dc;
+      --card-shadow: 0 1px 2px rgba(33, 29, 23, 0.06), 0 10px 30px rgba(33, 29, 23, 0.07);
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16130f;
+        --bg-raise: #221e18;
+        --ink: #f2ecdf;
+        --ink-soft: #b3a996;
+        --line: #38322a;
+        --accent: #e8823f;
+        --accent-ink: #f0975a;
+        --navy: #9fc4e8;
+        --green: #8fc7a6;
+        --gold: #e0b15c;
+        --cream: #211d16;
+        --sage: #26352a;
+        --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 18px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+    }
+    .topbar .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding-top: 16px;
+      padding-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .badge {
+      flex: none;
+      width: 64px;
+      height: 64px;
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+      color: var(--green);
+      position: relative;
+    }
+    .badge::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid color-mix(in srgb, var(--green) 55%, transparent);
+      border-radius: 50%;
+    }
+    .badge svg { width: 38px; height: 38px; position: relative; z-index: 1; }
+    .brand-name {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+    .brand-tag {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .home-link {
+      flex: none;
+      font-weight: 800;
+      color: var(--accent-ink);
+      text-decoration: none;
+    }
+    .home-link:hover { text-decoration: underline; }
+
+    .hero {
+      background:
+        linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 55%, transparent), transparent) top / 100% 2px no-repeat,
+        linear-gradient(180deg, var(--cream), var(--bg));
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner { padding: 64px 0 58px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--green);
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--gold);
+    }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.12; }
+    h1 {
+      max-width: 860px;
+      margin: 0 0 18px;
+      font-size: clamp(2.7rem, 7vw, 5.2rem);
+      letter-spacing: -0.015em;
+    }
+    h1 .navy { color: var(--navy); }
+    .lede {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(1.12rem, 2.5vw, 1.35rem);
+      color: var(--ink-soft);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-solid { background: var(--navy); color: #fffaf0; }
+    .btn-solid:hover { background: var(--green); }
+    .btn-ghost {
+      background: var(--bg-raise);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: var(--card-shadow);
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+      padding: 0;
+      list-style: none;
+    }
+    .trust-row li {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-raise) 78%, transparent);
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    section { padding: 62px 0 6px; }
+    .section-head { max-width: 760px; margin-bottom: 26px; }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+    }
+    .section-head p { margin: 0; color: var(--ink-soft); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: var(--bg-raise);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--card-shadow);
+    }
+    .card h3 { margin: 0 0 10px; font-size: 1.45rem; }
+    .card p { margin: 0; color: var(--ink-soft); }
+    .card ul { margin: 0; padding-left: 1.15rem; color: var(--ink-soft); }
+    .card li { margin: 8px 0; }
+    .card li::marker { color: var(--green); }
+    .icon {
+      width: 46px;
+      height: 46px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--sage);
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .approach-band {
+      margin-top: 18px;
+      padding: 18px 22px;
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      background: linear-gradient(90deg, var(--sage), var(--cream), var(--sage));
+      color: var(--green);
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .price {
+      margin: 12px 0 4px;
+      color: var(--accent-ink);
+      font-family: var(--serif);
+      font-size: 2.35rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .price-note { font-size: 0.94rem; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+    .steps li {
+      counter-increment: step;
+      background: var(--bg-raise);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      color: var(--ink-soft);
+    }
+    .steps li::before {
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 16px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fffaf0;
+      font-weight: 800;
+    }
+    .steps strong { display: block; margin-bottom: 6px; color: var(--ink); }
+
+    .safety {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+      padding: 34px;
+      border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line));
+      border-radius: 18px;
+      background: var(--cream);
+      box-shadow: var(--card-shadow);
+    }
+    .safety h2 { margin: 0 0 10px; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+    .safety p { margin: 0; color: var(--ink-soft); }
+    .safety ul { margin: 0; padding-left: 1.15rem; color: var(--ink-soft); }
+    .safety li { margin: 10px 0; }
+    .safety li::marker { color: var(--accent); }
+
+    .faq { display: grid; gap: 14px; }
+    details {
+      background: var(--bg-raise);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: var(--card-shadow);
+    }
+    summary { cursor: pointer; font-weight: 800; }
+    details p { margin: 12px 0 0; color: var(--ink-soft); }
+
+    .cta {
+      margin: 64px 0 0;
+      padding: 42px;
+      border-radius: 20px;
+      background: var(--navy);
+      color: #fffaf0;
+      text-align: center;
+    }
+    @media (prefers-color-scheme: dark) {
+      .cta { background: #1d3448; }
+      .btn-solid { color: #102033; }
+    }
+    .cta h2 { margin: 0 0 12px; font-size: clamp(2rem, 4.5vw, 3rem); }
+    .cta p { max-width: 680px; margin: 0 auto; color: #e8ddc8; }
+    .cta .hero-actions { justify-content: center; }
+    .cta .btn-solid { background: #fffaf0; color: #17456f; }
+    .cta .btn-ghost { background: transparent; color: #fffaf0; border-color: rgba(255, 250, 240, 0.55); box-shadow: none; }
+
+    footer {
+      margin-top: 72px;
+      border-top: 1px solid var(--line);
+      padding: 28px 0 42px;
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      justify-content: space-between;
+    }
+    footer strong { color: var(--gold); letter-spacing: 0.04em; text-transform: uppercase; }
+    footer a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .grid, .steps { grid-template-columns: repeat(2, 1fr); }
+      .safety { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .topbar .wrap { align-items: flex-start; }
+      .badge { width: 54px; height: 54px; }
+      .brand-tag { display: none; }
+      .hero-inner { padding: 46px 0 44px; }
+      .grid, .grid.two, .steps { grid-template-columns: 1fr; }
+      .card, .safety, .cta { padding: 24px; }
+      .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="ai-help.html" aria-label="AI Help With Jesse home">
+        <span class="badge" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 25v-9"/>
+            <path d="M24 18c-5 0-8-3-8-8 5 0 8 3 8 8Z"/>
+            <path d="M24 15c0-5 3-8 8-8 0 5-3 8-8 8Z"/>
+            <path d="M8 31c5 5 10 7 16 7 7 0 12-3 16-8"/>
+            <path d="M8 31l-2-5 7 2"/>
+            <path d="M17 8l1.5 3L22 12l-3.5 1L17 16l-1.5-3L12 12l3.5-1L17 8Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">AI Help With Jesse</span>
+          <span class="brand-tag">Friendly &bull; Step-by-step &bull; No tech experience needed</span>
+        </span>
+      </a>
+      <a class="home-link" href="index.html">jessebiron.com</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">West Melbourne &amp; Brevard County, Florida</p>
+        <h1>Friendly AI help for <span class="navy">everyday life.</span></h1>
+        <p class="lede">Plain-English, step-by-step help using AI and everyday technology with confidence. For anyone who feels behind, curious, busy, or simply wants a real person to sit beside them and explain it clearly.</p>
+        <ul class="trust-row" aria-label="Service highlights">
+          <li>In-home and remote help</li>
+          <li>Calm, friendly coaching</li>
+          <li>No-rush, beginner-friendly learning</li>
+          <li>You keep your passwords</li>
+        </ul>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What I can help with</h2>
+          <p>We start with what you actually want to do, then build simple skills you can repeat on your own.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="icon" aria-hidden="true">1</div>
+            <h3>AI starter setup</h3>
+            <p>Set up ChatGPT, Muse, Gemini, or another AI assistant. Learn easy prompts, useful settings, and how to check an answer before trusting it.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">2</div>
+            <h3>Everyday tasks</h3>
+            <p>Write letters and emails, plan trips, understand documents, organize ideas, create lists, compare options, and learn new topics.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">3</div>
+            <h3>Phone, tablet &amp; tech basics</h3>
+            <p>Get comfortable with apps, settings, photos, files, video calls, photo sharing, and the small tech problems that slow you down.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">4</div>
+            <h3>Work &amp; small business</h3>
+            <p>Draft replies, summarize notes, organize projects, plan content, and find practical ways AI can save time without taking over.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">5</div>
+            <h3>Family &amp; home life</h3>
+            <p>Plan meals, trips, gifts, schedules, home projects, and family communication with less stress and fewer open tabs.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">6</div>
+            <h3>Scam spotting &amp; safety</h3>
+            <p>Spot scams, protect passwords, control privacy settings, and learn what information should never be shared with AI.</p>
+          </article>
+        </div>
+        <div class="approach-band">Friendly &bull; Plain-English &bull; Step-by-Step</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Who this is for</h2>
+          <p>You do not need to be “good with technology.” You just need a question, a task, or a little curiosity.</p>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <h3>Core services</h3>
+            <ul>
+              <li>AI starter setup and easy prompts</li>
+              <li>Phone, tablet, and tech basics</li>
+              <li>Video calls and photo sharing</li>
+              <li>Scam spotting and staying safe</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Service style &amp; approach</h3>
+            <ul>
+              <li>In-home and remote help</li>
+              <li>Calm, friendly, step-by-step coaching</li>
+              <li>No-rush, beginner-friendly learning</li>
+              <li>You keep your passwords. Safety first.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Simple pricing</h2>
+          <p>Start with a free 10-minute fit call. If AI help is not the right fit, I will tell you plainly.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Remote session</h3>
+            <p class="price">$59</p>
+            <p>45 minutes by phone or video.</p>
+          </article>
+          <article class="card">
+            <h3>In-home session</h3>
+            <p class="price">$89</p>
+            <p>First hour within the local service area.</p>
+            <p class="price-note">Additional 30 minutes: $35.</p>
+          </article>
+          <article class="card">
+            <h3>AI starter setup</h3>
+            <p class="price">$149</p>
+            <p>Up to 90 minutes. Setup, safety settings, practice questions, and a written cheat sheet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How it works</h2>
+          <p>Simple, clear, and built around your pace.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>Free fit call</strong>We talk for 10 minutes about what you want help with.</li>
+          <li><strong>Choose the setting</strong>Meet remotely or in your home in the local service area.</li>
+          <li><strong>Learn by doing</strong>We work on your device, with you in control the whole time.</li>
+          <li><strong>Keep the notes</strong>You receive simple written steps from the session.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="safety">
+          <div>
+            <h2>Safety first, always.</h2>
+            <p>AI can be useful, but it can also be wrong. We will build good habits from the start.</p>
+          </div>
+          <ul>
+            <li>You enter your own passwords and security codes.</li>
+            <li>I will not ask for bank access or make purchases for you.</li>
+            <li>We verify important information before acting on it.</li>
+            <li>This service is education and setup help, not medical, legal, financial, or tax advice.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Do I need experience?</summary>
+            <p>No. We start where you are, whether you have never opened an AI app or you use one already and want better results.</p>
+          </details>
+          <details>
+            <summary>Can someone book help for a family member?</summary>
+            <p>Yes, with that person’s permission. A family member is welcome to join the session.</p>
+          </details>
+          <details>
+            <summary>What devices can we use?</summary>
+            <p>Your phone, tablet, laptop, or desktop computer. We will use the device you are most likely to use after the session.</p>
+          </details>
+          <details>
+            <summary>How do I pay?</summary>
+            <p>Card, Apple Pay, cash, check, or Zelle for established customers. You will receive a receipt.</p>
+          </details>
+        </div>
+
+        <div class="cta">
+          <h2>Ready to make AI feel simple?</h2>
+          <p>Start with a free 10-minute fit call. Bring one question, one task, or one thing technology keeps making harder than it should be.</p>
+          <p style="margin-top:22px;font-weight:800;color:#fffaf0">Contact details coming soon.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span><strong>Jesse Biron</strong><br>Friendly AI and technology help for everyday life.</span>
+      <span>West Melbourne &amp; Brevard County, FL<br><a href="index.html">Back to jessebiron.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
