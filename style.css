@@ -112,6 +112,11 @@ a { color: inherit; }
 .btn-solid:hover { background: #ffffff; }
 .btn-ai { background: #2f6b4f; color: #ffffff; border: 3px solid #f2c94c; }
 .btn-ai:hover { background: #275c43; }
+.btn-notary { position:relative; overflow:hidden; isolation:isolate; color:#2a1c00; border:2px solid #fff0a6; background:linear-gradient(135deg,#8a5a00 0%,#d9a51f 28%,#fff0a6 50%,#d9a51f 72%,#8a5a00 100%); box-shadow:0 10px 28px rgba(217,165,31,.42),inset 0 1px 0 rgba(255,255,255,.9); }
+.btn-notary::after { content:""; position:absolute; inset:-40% auto -40% -35%; width:28%; transform:skewX(-22deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent); animation:notary-shine 2.8s ease-in-out infinite; z-index:0; }
+.btn-notary span { position:relative; z-index:1; }
+.btn-notary:hover { filter:brightness(1.06); }
+@keyframes notary-shine { 0%,55%{left:-35%} 82%,100%{left:118%} }
 .btn-ghost { background: rgba(20, 14, 6, 0.35); color: #fdf9f0; border: 1px solid rgba(253, 249, 240, 0.55); backdrop-filter: blur(4px); }
 .btn-ghost:hover { border-color: #fdf9f0; }
 .btn svg { width: 20px; height: 20px; flex: none; }
